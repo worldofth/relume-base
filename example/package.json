@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@relume_io/relume-tailwind": "^1.2.0",
+    "@relume_io/relume-ui": "^1.2.0",
+    "@tailwindcss/cli": "^4.0.3",
+    "tailwindcss": "^4.0.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.11"
+  }
+}
