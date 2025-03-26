@@ -1,0 +1,14 @@
+{
+    "name": "tomhopkins/twig-render",
+    "autoload": {
+        "psr-4": {
+            "Tomhopkins\\TwigRender\\": "src/"
+        }
+    },
+    "require": {
+        "twig/twig": "^3.20"
+    },
+    "require-dev": {
+        "symfony/var-dumper": "^6.4"
+    }
+}

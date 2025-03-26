@@ -1,4 +1,4 @@
-/** @type { import('@storybook/html').Preview } */
+/** @type { import('@storybook/preact').Preview } */
 const preview = {
     parameters: {
         controls: {
@@ -9,5 +9,10 @@ const preview = {
         }
     }
 }
+
+const serverPath = 'http://127.0.0.1:6007'
+
+import { ServerRender } from './serverRender'
+window.ServerRender = ServerRender(serverPath)
 
 export default preview
