@@ -10,6 +10,8 @@ const preview = {
     }
 }
 
+import '../resources/components/main.scss'
+
 const serverPath = 'http://127.0.0.1:6007'
 
 import { ServerRender } from './serverRender'

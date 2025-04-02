@@ -24,17 +24,17 @@ export const ServerRender = (fetchPath) => ({
 
             setRender(html)
         }
-    }, [id, props])
+    }, [id, JSON.stringify(props)])
 
-    // useEffect(() => {
-    //     if(!render) {
-    //         return
-    //     }
+    useEffect(() => {
+        if(!render) {
+            return
+        }
 
-    //     if(ref.current) {
-    //         init(ref.current)
-    //     }
-    // }, [render])
+        if(ref.current) {
+            init(ref.current)
+        }
+    }, [render])
 
     return <div ref={ref} dangerouslySetInnerHTML={{__html:render}}></div>
 }

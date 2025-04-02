@@ -1,0 +1,13 @@
+{
+  "resources/components/index.js": {
+    "file": "main.js",
+    "name": "main",
+    "src": "resources/components/index.js",
+    "isEntry": true
+  },
+  "resources/components/main.scss": {
+    "file": "styles.css",
+    "src": "resources/components/main.scss",
+    "isEntry": true
+  }
+}
