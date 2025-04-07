@@ -2,7 +2,7 @@
     "name": "tomhopkins/twig-render",
     "autoload": {
         "psr-4": {
-            "Tomhopkins\\TwigRender\\": "src/"
+            "TwigRender\\Core\\": "src/"
         }
     },
     "require": {

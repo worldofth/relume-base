@@ -1,0 +1,63 @@
+{% set attributes = attributes|default(create_attribute()) %}
+
+{% set button_element = button_element|default('a') %}
+
+{% if not url %}
+    {% set button_element = 'button' %}
+{% endif %}
+
+{# Links to cross-origin destinations are unsafe: https://web.dev/external-anchors-use-rel-noopener #}
+{% if url and is_external %}
+    {% set attributes = attributes.setAttribute('target', '_blank').setAttribute('rel', 'noopener') %}
+{% endif %}
+
+{% if is_disabled %}
+    {% set attributes = attributes.setAttribute('disabled', 'true') %}
+{% endif %}
+
+{% if url is defined and url %}
+    {% set attributes = attributes.setAttribute('href', url) %}
+{% endif %}
+
+{% for attribute, value in button_attributes %}
+    {% set attributes = attributes.setAttribute(attribute, value) %}
+{% endfor %}
+
+{% set classes = {
+    base: class.base|default('focus-visible:ring-border-primary inline-flex gap-3 items-center justify-center whitespace-nowrap ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'),
+    variants: {
+        primary: class.variant.primary|default('border border-border-primary bg-background-alternative text-text-alternative'),
+        secondary: class.variant.secondary|default('border border-border-primary text-text-primary bg-background-primary'),
+        "secondary-alt": class.variant.secondary_alt|default('border border-border-alternative text-text-alternative'),
+        tertiary: class.variant.tertiary|default('text-text-primary'),
+        link: class.variant.link|default('border-0 text-text-primary gap-2'),
+        "link-alt": class.variant.link_alt|default('border-0 text-text-alternative gap-2'),
+        ghost: class.variant.ghost|default('hover:bg-background-alternative hover:text-text-alternative')
+    },
+    size: {
+        primary: class.size.primary|default("px-6 py-3"),
+        sm: class.size.sm|default("px-5 py-2"),
+        link: class.size.link|default("p-0"),
+        icon: class.size.icon|default("size-10"),
+    },
+} %}
+
+{% set selected_classes = [
+    classes.base,
+    classes.variants[variant|default('primary')],
+    classes.size[size|default('primary')]
+] %}
+
+{% set attributes = attributes.addClass(selected_classes) %}
+
+<{{ button_element }}{{ attributes|raw }}>
+    {% block button_icon_before %}
+        {{ button_icon_before }}
+    {% endblock %}
+    {% block button_content %}
+        {{ button_content }}
+    {% endblock %}
+    {% block button_icon_after %}
+        {{ button_icon_after }}
+    {% endblock %}
+</{{ button_element }}>
