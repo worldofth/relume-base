@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Drupal View Display Schema",
+  "description": "Schema for Drupal entity view display configuration",
+  "type": "object",
+  "required": ["langcode", "status", "id", "targetEntityType", "bundle", "mode", "content"],
+  "properties": {
+    "langcode": {
+      "type": "string",
+      "description": "Language code",
+      "default": "en"
+    },
+    "status": {
+      "type": "boolean",
+      "description": "Whether the view display is enabled",
+      "default": true
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Module and configuration dependencies",
+      "properties": {
+        "module": {
+          "type": "array",
+          "description": "Module dependencies",
+          "items": {
+            "type": "string"
+          }
+        },
+        "config": {
+          "type": "array",
+          "description": "Configuration dependencies",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the view display",
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "targetEntityType": {
+      "type": "string",
+      "description": "Entity type the view display is for",
+      "enum": ["paragraph", "node", "user", "taxonomy_term", "block_content", "media"]
+    },
+    "bundle": {
+      "type": "string",
+      "description": "Bundle the view display is for",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "mode": {
+      "type": "string",
+      "description": "View mode",
+      "default": "default"
+    },
+    "content": {
+      "type": "object",
+      "description": "Field display settings",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Formatter type"
+          },
+          "weight": {
+            "type": "integer",
+            "description": "Weight of the field in the display"
+          },
+          "region": {
+            "type": "string",
+            "description": "Region of the field in the display",
+            "default": "content"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label display",
+            "enum": ["hidden", "inline", "above", "visually_hidden"]
+          },
+          "settings": {
+            "type": "object",
+            "description": "Formatter-specific settings"
+          },
+          "third_party_settings": {
+            "type": "object",
+            "description": "Third-party settings"
+          }
+        }
+      }
+    },
+    "hidden": {
+      "type": "object",
+      "description": "Hidden fields",
+      "additionalProperties": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  }
+}

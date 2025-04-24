@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Component Configuration Schema",
+  "description": "Schema for component configuration files that can be converted to WordPress ACF and Drupal paragraph configurations",
+  "type": "object",
+  "required": ["name", "label", "fields"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Machine name of the component"
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable label for the component"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the component's purpose and usage"
+    },
+    "fields": {
+      "type": "array",
+      "description": "List of fields that make up the component",
+      "items": {
+        "$ref": "#/definitions/field"
+      }
+    }
+  },
+  "definitions": {
+    "field": {
+      "type": "object",
+      "required": ["name", "label", "type"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Machine name of the field"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label for the field"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of the field",
+          "enum": ["text", "textarea", "url", "boolean", "image", "group", "repeater"]
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether the field is required",
+          "default": false
+        },
+        "description": {
+          "type": "string",
+          "description": "Description or instructions for the field"
+        },
+        "default": {
+          "description": "Default value for the field"
+        },
+        "sub_fields": {
+          "type": "array",
+          "description": "Sub-fields for group or repeater field types",
+          "items": {
+            "$ref": "#/definitions/field"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "enum": ["group", "repeater"] } }
+          },
+          "then": {
+            "required": ["sub_fields"]
+          }
+        }
+      ]
+    }
+  }
+}

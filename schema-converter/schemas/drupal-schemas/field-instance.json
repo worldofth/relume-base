@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Drupal Field Instance Schema",
+  "description": "Schema for Drupal field instance configuration",
+  "type": "object",
+  "required": ["langcode", "status", "id", "field_name", "entity_type", "bundle", "label", "field_type"],
+  "properties": {
+    "langcode": {
+      "type": "string",
+      "description": "Language code",
+      "default": "en"
+    },
+    "status": {
+      "type": "boolean",
+      "description": "Whether the field instance is enabled",
+      "default": true
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Module and configuration dependencies",
+      "properties": {
+        "module": {
+          "type": "array",
+          "description": "Module dependencies",
+          "items": {
+            "type": "string"
+          }
+        },
+        "config": {
+          "type": "array",
+          "description": "Configuration dependencies",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the field instance",
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "field_name": {
+      "type": "string",
+      "description": "Machine name of the field",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Entity type the field is attached to",
+      "enum": ["paragraph", "node", "user", "taxonomy_term", "block_content", "media"]
+    },
+    "bundle": {
+      "type": "string",
+      "description": "Bundle the field is attached to",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable label for the field"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the field"
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Whether the field is required",
+      "default": false
+    },
+    "translatable": {
+      "type": "boolean",
+      "description": "Whether the field is translatable",
+      "default": true
+    },
+    "default_value": {
+      "type": "array",
+      "description": "Default value for the field"
+    },
+    "default_value_callback": {
+      "type": "string",
+      "description": "Callback function to generate default value"
+    },
+    "settings": {
+      "type": "object",
+      "description": "Field type-specific settings"
+    },
+    "field_type": {
+      "type": "string",
+      "description": "Field type",
+      "enum": [
+        "string", "text", "text_long", "text_with_summary", "boolean", "integer",
+        "decimal", "float", "email", "telephone", "uri", "link", "timestamp", "datetime",
+        "date", "daterange", "file", "image", "entity_reference", "entity_reference_revisions",
+        "list_string", "list_integer", "list_float", "map", "path", "password", "uuid"
+      ]
+    }
+  }
+}

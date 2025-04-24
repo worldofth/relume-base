@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ACF Field Group Schema",
+  "description": "Schema for ACF field group configuration",
+  "type": "object",
+  "required": ["key", "title", "fields", "location"],
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Unique identifier for the field group",
+      "pattern": "^group_[a-zA-Z0-9_]+"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title for the field group"
+    },
+    "fields": {
+      "type": "array",
+      "description": "List of fields in the field group",
+      "items": {
+        "$ref": "#/definitions/field"
+      }
+    },
+    "location": {
+      "type": "array",
+      "description": "Location rules for where the field group appears",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["param", "operator", "value"],
+          "properties": {
+            "param": {
+              "type": "string",
+              "description": "Parameter to check"
+            },
+            "operator": {
+              "type": "string",
+              "description": "Comparison operator",
+              "enum": ["==", "!=", ">", "<", ">=", "<=", "==pattern", "==contains", "==empty", "!=empty"]
+            },
+            "value": {
+              "type": ["string", "number", "boolean"],
+              "description": "Value to compare against"
+            }
+          }
+        }
+      }
+    },
+    "menu_order": {
+      "type": "integer",
+      "description": "Order in which the field group appears"
+    },
+    "position": {
+      "type": "string",
+      "description": "Position on the edit screen",
+      "enum": ["acf_after_title", "normal", "side"]
+    },
+    "style": {
+      "type": "string",
+      "description": "Style of the field group",
+      "enum": ["default", "seamless"]
+    },
+    "label_placement": {
+      "type": "string",
+      "description": "Position of field labels",
+      "enum": ["top", "left"]
+    },
+    "instruction_placement": {
+      "type": "string",
+      "description": "Position of field instructions",
+      "enum": ["label", "field"]
+    },
+    "hide_on_screen": {
+      "type": ["string", "array"],
+      "description": "Elements to hide on the screen"
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Whether the field group is active"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the field group"
+    }
+  },
+  "definitions": {
+    "field": {
+      "type": "object",
+      "required": ["key", "label", "name", "type"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Unique identifier for the field",
+          "pattern": "^field_[a-zA-Z0-9_]+"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label for the field"
+        },
+        "name": {
+          "type": "string",
+          "description": "Machine name of the field"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of the field",
+          "enum": [
+            "text", "textarea", "number", "range", "email", "url", "password",
+            "image", "file", "wysiwyg", "oembed", "gallery", "select", "checkbox",
+            "radio", "button_group", "true_false", "link", "post_object", "page_link",
+            "relationship", "taxonomy", "user", "google_map", "date_picker",
+            "date_time_picker", "time_picker", "color_picker", "message", "accordion",
+            "tab", "group", "repeater", "flexible_content", "clone"
+          ]
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Instructions for the field"
+        },
+        "required": {
+          "type": "integer",
+          "description": "Whether the field is required (0 or 1)",
+          "enum": [0, 1]
+        },
+        "conditional_logic": {
+          "type": ["integer", "array"],
+          "description": "Conditional logic for the field"
+        },
+        "wrapper": {
+          "type": "object",
+          "description": "Wrapper settings for the field",
+          "properties": {
+            "width": {
+              "type": ["string", "integer"],
+              "description": "Width of the field"
+            },
+            "class": {
+              "type": "string",
+              "description": "CSS class for the field"
+            },
+            "id": {
+              "type": "string",
+              "description": "HTML ID for the field"
+            }
+          }
+        },
+        "default_value": {
+          "description": "Default value for the field"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text for the field"
+        },
+        "prepend": {
+          "type": "string",
+          "description": "Text to prepend to the field"
+        },
+        "append": {
+          "type": "string",
+          "description": "Text to append to the field"
+        },
+        "maxlength": {
+          "type": "integer",
+          "description": "Maximum length for text fields"
+        },
+        "readonly": {
+          "type": "integer",
+          "description": "Whether the field is read-only (0 or 1)",
+          "enum": [0, 1]
+        },
+        "disabled": {
+          "type": "integer",
+          "description": "Whether the field is disabled (0 or 1)",
+          "enum": [0, 1]
+        },
+        "sub_fields": {
+          "type": "array",
+          "description": "Sub-fields for group and repeater fields",
+          "items": {
+            "$ref": "#/definitions/field"
+          }
+        },
+        "min": {
+          "type": "integer",
+          "description": "Minimum number of rows for repeater fields"
+        },
+        "max": {
+          "type": "integer",
+          "description": "Maximum number of rows for repeater fields"
+        },
+        "layout": {
+          "type": "string",
+          "description": "Layout for repeater fields",
+          "enum": ["block", "table", "row"]
+        },
+        "button_label": {
+          "type": "string",
+          "description": "Label for the add button in repeater fields"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "enum": ["group", "repeater"] } }
+          },
+          "then": {
+            "required": ["sub_fields"]
+          }
+        }
+      ]
+    }
+  }
+}

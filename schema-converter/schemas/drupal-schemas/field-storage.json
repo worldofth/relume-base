@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Drupal Field Storage Schema",
+  "description": "Schema for Drupal field storage configuration",
+  "type": "object",
+  "required": ["langcode", "status", "id", "field_name", "entity_type", "type", "module"],
+  "properties": {
+    "langcode": {
+      "type": "string",
+      "description": "Language code",
+      "default": "en"
+    },
+    "status": {
+      "type": "boolean",
+      "description": "Whether the field storage is enabled",
+      "default": true
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Module and configuration dependencies",
+      "properties": {
+        "module": {
+          "type": "array",
+          "description": "Module dependencies",
+          "items": {
+            "type": "string"
+          }
+        },
+        "config": {
+          "type": "array",
+          "description": "Configuration dependencies",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the field storage",
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "field_name": {
+      "type": "string",
+      "description": "Machine name of the field",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Entity type the field is attached to",
+      "enum": ["paragraph", "node", "user", "taxonomy_term", "block_content", "media"]
+    },
+    "type": {
+      "type": "string",
+      "description": "Field type",
+      "enum": [
+        "string", "text", "text_long", "text_with_summary", "boolean", "integer",
+        "decimal", "float", "email", "telephone", "uri", "link", "timestamp", "datetime",
+        "date", "daterange", "file", "image", "entity_reference", "entity_reference_revisions",
+        "list_string", "list_integer", "list_float", "map", "path", "password", "uuid"
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "description": "Field type-specific settings"
+    },
+    "module": {
+      "type": "string",
+      "description": "Module that provides the field type"
+    },
+    "locked": {
+      "type": "boolean",
+      "description": "Whether the field is locked",
+      "default": false
+    },
+    "cardinality": {
+      "type": "integer",
+      "description": "Maximum number of values (or -1 for unlimited)",
+      "default": 1
+    },
+    "translatable": {
+      "type": "boolean",
+      "description": "Whether the field is translatable",
+      "default": true
+    },
+    "indexes": {
+      "type": "object",
+      "description": "Database indexes for the field"
+    },
+    "persist_with_no_fields": {
+      "type": "boolean",
+      "description": "Whether to persist the field when it has no fields",
+      "default": false
+    },
+    "custom_storage": {
+      "type": "boolean",
+      "description": "Whether the field uses custom storage",
+      "default": false
+    }
+  }
+}

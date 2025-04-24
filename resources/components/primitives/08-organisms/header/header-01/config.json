@@ -1,3 +1,98 @@
 {
-
+  "name": "header_01",
+  "label": "Header 01",
+  "description": "A two-column header with title, description, buttons, and image",
+  "fields": [
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "text",
+      "required": true,
+      "description": "The main heading for the header section"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "textarea",
+      "required": false,
+      "description": "A brief description text below the title"
+    },
+    {
+      "name": "button1",
+      "label": "Primary Button",
+      "type": "group",
+      "sub_fields": [
+        {
+          "name": "label",
+          "label": "Button Label",
+          "type": "text",
+          "required": true,
+          "default": "Learn More"
+        },
+        {
+          "name": "url",
+          "label": "Button URL",
+          "type": "url",
+          "required": true,
+          "default": "#"
+        },
+        {
+          "name": "is_external",
+          "label": "Open in new tab",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "button2",
+      "label": "Secondary Button",
+      "type": "group",
+      "sub_fields": [
+        {
+          "name": "label",
+          "label": "Button Label",
+          "type": "text",
+          "required": false,
+          "default": "Contact Us"
+        },
+        {
+          "name": "url",
+          "label": "Button URL",
+          "type": "url",
+          "required": false,
+          "default": "#"
+        },
+        {
+          "name": "is_external",
+          "label": "Open in new tab",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "label": "Header Image",
+      "type": "image",
+      "required": true,
+      "sub_fields": [
+        {
+          "name": "path",
+          "label": "Image Path",
+          "type": "text",
+          "required": true,
+          "default": "https://via.placeholder.com/800x600"
+        },
+        {
+          "name": "alt",
+          "label": "Alt Text",
+          "type": "text",
+          "required": true,
+          "description": "Descriptive text for the image for accessibility",
+          "default": "Header image"
+        }
+      ]
+    }
+  ]
 }
