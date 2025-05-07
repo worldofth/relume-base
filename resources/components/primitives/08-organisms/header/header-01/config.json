@@ -20,56 +20,12 @@
     {
       "name": "button1",
       "label": "Primary Button",
-      "type": "group",
-      "sub_fields": [
-        {
-          "name": "label",
-          "label": "Button Label",
-          "type": "text",
-          "required": true,
-          "default": "Learn More"
-        },
-        {
-          "name": "url",
-          "label": "Button URL",
-          "type": "url",
-          "required": true,
-          "default": "#"
-        },
-        {
-          "name": "is_external",
-          "label": "Open in new tab",
-          "type": "boolean",
-          "default": false
-        }
-      ]
+      "type": "url"
     },
     {
       "name": "button2",
       "label": "Secondary Button",
-      "type": "group",
-      "sub_fields": [
-        {
-          "name": "label",
-          "label": "Button Label",
-          "type": "text",
-          "required": false,
-          "default": "Contact Us"
-        },
-        {
-          "name": "url",
-          "label": "Button URL",
-          "type": "url",
-          "required": false,
-          "default": "#"
-        },
-        {
-          "name": "is_external",
-          "label": "Open in new tab",
-          "type": "boolean",
-          "default": false
-        }
-      ]
+      "type": "url"
     },
     {
       "name": "image",

@@ -23,10 +23,20 @@ export class DrupalConverter {
     mapFieldType(type) {
         const typeMap = {
             text: { type: 'string', widget: 'string_textfield' },
-            textarea: { type: 'text_long', widget: 'text_textarea' },
+            textarea: {
+                type: 'text_long',
+                widget: 'text_textarea',
+                viewDependencies: ['text'],
+                formDependencies: ['text']
+            },
             url: { type: 'link', widget: 'link_default' },
             boolean: { type: 'boolean', widget: 'boolean_checkbox' },
-            image: { type: 'image', widget: 'image_image' },
+            image: {
+                type: 'entity_reference',
+                widget: 'media_library_widget',
+                viewDependencies: ['media'],
+                formDependencies: ['focal_point', 'media_library']
+            },
             group: { type: 'entity_reference_revisions', widget: 'paragraphs' },
             repeater: { type: 'entity_reference_revisions', widget: 'paragraphs' }
         }
@@ -78,17 +88,10 @@ export class DrupalConverter {
         // Add specific settings based on field type
         if (field.type === 'image') {
             storage.settings = {
-                target_type: 'file',
-                uri_scheme: 'public',
-                default_image: {
-                    uuid: '',
-                    alt: '',
-                    title: '',
-                    width: null,
-                    height: null
-                }
+                target_type: 'media'
             }
-            storage.module = 'image'
+            storage.module = 'core'
+            storage.dependencies.module.push('media')
         } else if (field.type === 'group' || field.type === 'repeater') {
             storage.settings = {
                 target_type: 'paragraph'
@@ -132,6 +135,18 @@ export class DrupalConverter {
             default_value_callback: '',
             settings: {},
             field_type: fieldType.type
+        }
+
+        if (field.type === 'image') {
+            instance.dependencies.config.push('media.type.image')
+            instance.settings = {
+                handler: 'default:media',
+                handler_settings: {
+                    target_bundles: {
+                        image: 'image'
+                    }
+                }
+            }
         }
 
         // Add default value if provided
@@ -209,7 +224,7 @@ export class DrupalConverter {
         } else if (field.type === 'boolean') {
             formatter = 'boolean'
         } else if (field.type === 'image') {
-            formatter = 'image'
+            formatter = 'entity_reference_entity_view'
         } else if (field.type === 'group' || field.type === 'repeater') {
             formatter = 'entity_reference_revisions_entity_view'
         }
@@ -254,24 +269,44 @@ export class DrupalConverter {
         // Create field storage, field instance, form display, and view display configurations
         const fieldStorages = []
         const fieldInstances = []
+        const displayDependencies = [`paragraphs.paragraphs_type.${bundleName}`]
+        let formDisplayModules = []
+        let viewDisplayModules = []
         const formDisplayFields = {}
         const viewDisplayFields = {}
 
         config.fields.forEach((field, index) => {
+            const fieldType = this.mapFieldType(field.type)
+
             fieldStorages.push(this.convertFieldStorage(field, config.name))
+
             fieldInstances.push(this.convertFieldInstance(field, config.name, bundleName))
+
             formDisplayFields[this.generateFieldName(config.name, field.name)] = this.convertFormDisplay(
                 field,
                 config.name,
                 bundleName,
                 index
             )
+
             viewDisplayFields[this.generateFieldName(config.name, field.name)] = this.convertViewDisplay(
                 field,
                 config.name,
                 bundleName,
                 index
             )
+
+            displayDependencies.push(
+                `field.field.paragraph.${bundleName}.${this.generateFieldName(config.name, field.name)}`
+            )
+
+            if (fieldType?.viewDependencies) {
+                viewDisplayModules = [...viewDisplayModules, ...fieldType.viewDependencies]
+            }
+
+            if (fieldType?.formDependencies) {
+                formDisplayModules = [...formDisplayModules, ...fieldType.formDependencies]
+            }
         })
 
         // Create form display
@@ -279,7 +314,8 @@ export class DrupalConverter {
             langcode: 'en',
             status: true,
             dependencies: {
-                config: [`paragraphs.paragraphs_type.${bundleName}`]
+                config: displayDependencies,
+                module: formDisplayModules
             },
             id: `paragraph.${bundleName}.default`,
             targetEntityType: 'paragraph',
@@ -294,7 +330,8 @@ export class DrupalConverter {
             langcode: 'en',
             status: true,
             dependencies: {
-                config: [`paragraphs.paragraphs_type.${bundleName}`]
+                config: displayDependencies,
+                modules: viewDisplayModules
             },
             id: `paragraph.${bundleName}.default`,
             targetEntityType: 'paragraph',
